@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { Observable, throwError } from 'rxjs';
+import { catchError } from 'rxjs/operators';
 
 @Injectable({ providedIn: 'root' })
 export class ApiService {
@@ -8,11 +9,50 @@ export class ApiService {
 
   constructor(private http: HttpClient) {}
 
+  // Common headers
+  private httpOptions = {
+    headers: new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Accept': 'application/json'
+    }),
+    withCredentials: true
+  };
+
   // Vendors
-  getVendors(): Observable<any[]> { return this.http.get<any[]>(`${this.baseUrl}/ld/vendors`); }
-  createVendor(data:any): Observable<any> { return this.http.post(`${this.baseUrl}/ld/vendors`, data); }
-  updateVendor(id:string, data:any): Observable<any> { return this.http.put(`${this.baseUrl}/ld/vendors/${id}`, data); }
-  deleteVendor(id:string): Observable<any> { return this.http.delete(`${this.baseUrl}/ld/vendors/${id}`); }
+  getVendors(): Observable<any[]> {
+    return this.http.get<any[]>(`${this.baseUrl}/vendor/all`, this.httpOptions)
+      .pipe(
+        catchError(this.handleError<any[]>('getVendors', []))
+      );
+  }
+  
+  createVendor(data: any): Observable<any> {
+    return this.http.post(`${this.baseUrl}/vendor`, data, this.httpOptions)
+      .pipe(
+        catchError(this.handleError<any>('createVendor'))
+      );
+  }
+  
+  updateVendor(id: string, data: any): Observable<any> {
+    return this.http.put(`${this.baseUrl}/vendor/${id}`, data, this.httpOptions)
+      .pipe(
+        catchError(this.handleError<any>('updateVendor'))
+      );
+  }
+
+  deleteVendor(id: string): Observable<any> {
+    return this.http.delete(`${this.baseUrl}/vendor/${id}`, this.httpOptions)
+      .pipe(
+        catchError(this.handleError<any>('deleteVendor'))
+      );
+  }
+
+  private handleError<T>(operation = 'operation', result?: T) {
+    return (error: any): Observable<T> => {
+      console.error(`${operation} failed:`, error);
+      return throwError(() => error);
+    };
+  }
 
   // Training requests
   getTrainingRequests(): Observable<any[]> { return this.http.get<any[]>(`${this.baseUrl}/ld/requests`); }

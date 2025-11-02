@@ -5,16 +5,25 @@ import { TrainingRequestManagementComponent } from './training-request-managemen
 import { TrainerProfileManagementComponent } from './trainer-profile-management/trainer-profile-management.component';
 import { TrainerHistoryComponent } from './trainer-history/trainer-history.component';
 import { VendorPortalComponent } from './vendor-portal/vendor-portal.component';
+import { RoleSelectionComponent } from './role-selection/role-selection.component';
 
 const routes: Routes = [
-  { path: '', redirectTo: '/ld/requests', pathMatch: 'full' },
-  { path: 'ld/vendors', component: VendorManagementComponent },
-  { path: 'ld/requests', component: TrainingRequestManagementComponent },
-  { path: 'ld/profiles', component: TrainerProfileManagementComponent },
-  { path: 'ld/history', component: TrainerHistoryComponent },
-  { path: 'vendor/portal', component: VendorPortalComponent },
-  // add vendor portal with param: vendor id
-  { path: 'vendor/portal/:vendorId', component: VendorPortalComponent },
+  { path: '', component: RoleSelectionComponent },
+  { 
+    path: 'ld',
+    children: [
+      { path: 'vendors', component: VendorManagementComponent },
+      { path: 'requests', component: TrainingRequestManagementComponent },
+      { path: 'profiles', component: TrainerProfileManagementComponent },
+      { path: 'history', component: TrainerHistoryComponent }
+    ]
+  },
+  { 
+    path: 'vendor',
+    children: [
+      { path: 'portal/:vendorId', component: VendorPortalComponent }
+    ]
+  }
 ];
 
 @NgModule({

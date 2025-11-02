@@ -8,8 +8,8 @@
     <h3>{{ editingVendor ? 'Edit Vendor' : 'Add Vendor' }}</h3>
 
     <mat-form-field appearance="outline" style="width:100%">
-      <mat-label>Name</mat-label>
-      <input matInput [(ngModel)]="model.name" />
+      <mat-label>Vendor Name</mat-label>
+      <input matInput [(ngModel)]="model.vendorName" />
     </mat-form-field>
 
     <mat-form-field appearance="outline" style="width:100%">
@@ -19,12 +19,12 @@
 
     <mat-form-field appearance="outline" style="width:100%">
       <mat-label>Email</mat-label>
-      <input matInput [(ngModel)]="model.email" type="email" />
+      <input matInput [(ngModel)]="model.contactEmail" type="email" />
     </mat-form-field>
 
     <mat-form-field appearance="outline" style="width:100%">
       <mat-label>Phone</mat-label>
-      <input matInput [(ngModel)]="model.phone" />
+      <input matInput [(ngModel)]="model.contactPhone" />
     </mat-form-field>
 
     <mat-form-field appearance="outline" style="width:100%">
@@ -42,9 +42,9 @@
 
   <mat-card class="shadow-md mt-4">
     <table mat-table [dataSource]="vendors" class="mat-elevation-z8 full-width">
-      <ng-container matColumnDef="name">
+      <ng-container matColumnDef="vendorName">
         <th mat-header-cell *matHeaderCellDef>Vendor Name</th>
-        <td mat-cell *matCellDef="let v">{{ v.name }}</td>
+        <td mat-cell *matCellDef="let v">{{ v.vendorName }}</td>
       </ng-container>
 
       <ng-container matColumnDef="contactPerson">
@@ -52,14 +52,19 @@
         <td mat-cell *matCellDef="let v">{{ v.contactPerson }}</td>
       </ng-container>
 
-      <ng-container matColumnDef="email">
+      <ng-container matColumnDef="contactEmail">
         <th mat-header-cell *matHeaderCellDef>Email</th>
-        <td mat-cell *matCellDef="let v">{{ v.email }}</td>
+        <td mat-cell *matCellDef="let v">{{ v.contactEmail }}</td>
       </ng-container>
 
-      <ng-container matColumnDef="phone">
+      <ng-container matColumnDef="contactPhone">
         <th mat-header-cell *matHeaderCellDef>Phone</th>
-        <td mat-cell *matCellDef="let v">{{ v.phone }}</td>
+        <td mat-cell *matCellDef="let v">{{ v.contactPhone }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="address">
+        <th mat-header-cell *matHeaderCellDef>Address</th>
+        <td mat-cell *matCellDef="let v">{{ v.address }}</td>
       </ng-container>
 
       <ng-container matColumnDef="status">
@@ -74,17 +79,17 @@
       <ng-container matColumnDef="actions">
         <th mat-header-cell *matHeaderCellDef>Actions</th>
         <td mat-cell *matCellDef="let v">
-          <button mat-icon-button color="primary" (click)="openForm(v)">
+          <button mat-icon-button color="primary" (click)="openForm(v)" matTooltip="Edit vendor">
             <mat-icon>edit</mat-icon>
           </button>
-          <button mat-icon-button color="warn" (click)="deactivate(v.id)" [disabled]="v.status !== 'ACTIVE'">
+          <button mat-icon-button color="warn" (click)="deactivate(v.vendorId)" [disabled]="v.status !== 'ACTIVE'" matTooltip="Permanently deactivate vendor">
             <mat-icon>delete</mat-icon>
           </button>
         </td>
       </ng-container>
 
-      <tr mat-header-row *matHeaderRowDef="['name','contactPerson','email','phone','status','actions']"></tr>
-      <tr mat-row *matRowDef="let row; columns: ['name','contactPerson','email','phone','status','actions']"></tr>
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
     </table>
   </mat-card>
 </div>

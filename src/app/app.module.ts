@@ -3,7 +3,9 @@ import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { HttpClientModule } from '@angular/common/http';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { CommonModule, DecimalPipe } from '@angular/common';
 
+// Material Modules
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatButtonModule } from '@angular/material/button';
 import { MatTableModule } from '@angular/material/table';
@@ -17,15 +19,18 @@ import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatCardModule } from '@angular/material/card';
 import { MatDialogModule } from '@angular/material/dialog';
 import { MatRadioModule } from '@angular/material/radio';
+import { MatTooltipModule } from '@angular/material/tooltip';
 
+// Components
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
-// import your components here
 import { VendorManagementComponent } from './vendor-management/vendor-management.component';
 import { TrainingRequestManagementComponent } from './training-request-management/training-request-management.component';
 import { TrainerProfileManagementComponent } from './trainer-profile-management/trainer-profile-management.component';
 import { TrainerHistoryComponent } from './trainer-history/trainer-history.component';
 import { VendorPortalComponent } from './vendor-portal/vendor-portal.component';
+import { LdNavigationComponent } from './ld-navigation/ld-navigation.component';
+import { RoleSelectionComponent } from './role-selection/role-selection.component';
 
 @NgModule({
   declarations: [
@@ -34,16 +39,18 @@ import { VendorPortalComponent } from './vendor-portal/vendor-portal.component';
     TrainingRequestManagementComponent,
     TrainerProfileManagementComponent,
     TrainerHistoryComponent,
-    VendorPortalComponent
+    VendorPortalComponent,
+    LdNavigationComponent,
+    RoleSelectionComponent
   ],
   imports: [
     BrowserModule,
+    AppRoutingModule,
     BrowserAnimationsModule,
     HttpClientModule,
     FormsModule,
     ReactiveFormsModule,
-    AppRoutingModule,
-    // Material modules
+    CommonModule,
     MatToolbarModule,
     MatButtonModule,
     MatTableModule,
@@ -56,9 +63,10 @@ import { VendorPortalComponent } from './vendor-portal/vendor-portal.component';
     MatSnackBarModule,
     MatCardModule,
     MatDialogModule,
-    MatRadioModule  
+    MatRadioModule,
+    MatTooltipModule
   ],
-  providers: [],
+  providers: [DecimalPipe],
   bootstrap: [AppComponent]
 })
 export class AppModule { }
